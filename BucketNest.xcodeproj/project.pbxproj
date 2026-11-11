@@ -8,10 +8,12 @@
 
 /* Begin PBXBuildFile section */
 		0103F0331E528E5F1BE951BA /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B57470E68D057E6D85E294E /* Colors.swift */; };
+		05F0B42DD2C6B1A445C72DA5 /* Goal.swift in Sources */ = {isa = PBXBuildFile; fileRef = B998AF647804F6B697C0F21C /* Goal.swift */; };
 		300347B28D52B09AAB0FB317 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61553B688DF7E4820898722B /* Theme.swift */; };
 		31F531182169D508EC34BC48 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06C873D1C87947D5861FFB45 /* RootView.swift */; };
 		48609DF548095F5DE7866A6B /* Pearl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F509C1C8A11EE1DDBD547A8 /* Pearl.swift */; };
 		65FEA52FA05C56A8B8748808 /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01C40E158548B1C843EBFC61 /* Typography.swift */; };
+		68A437CFD917D12F68F5E3FC /* GoalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2392A55DE674D54FDB15EF9 /* GoalStore.swift */; };
 		7B78E5174A8E14B3E0B1CB45 /* AuthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B9011FA017462F6DAADDDDE /* AuthStore.swift */; };
 		A33DFEBB2EF7530E9A1FC696 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 704641DFEA2041D4EE1E4664 /* FirebaseAuth */; };
 		C883A053F1EA1118D094F977 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 8F99B6F1DA3CFD1FDF5404F0 /* GoogleSignIn */; };
@@ -35,6 +37,8 @@
 		7F509C1C8A11EE1DDBD547A8 /* Pearl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pearl.swift; sourceTree = "<group>"; };
 		8B9011FA017462F6DAADDDDE /* AuthStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthStore.swift; sourceTree = "<group>"; };
 		9B57470E68D057E6D85E294E /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
+		B2392A55DE674D54FDB15EF9 /* GoalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalStore.swift; sourceTree = "<group>"; };
+		B998AF647804F6B697C0F21C /* Goal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Goal.swift; sourceTree = "<group>"; };
 		E46E5A808438BB1181023558 /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
 		FA29485379D23610E87E3F46 /* FirebaseSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseSetup.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -61,6 +65,7 @@
 				7D7E7A8635F9F122E75594E8 /* App */,
 				BFF6F2F9E4F2B912F156EEEA /* Auth */,
 				D77E6ECCF32E088A59941925 /* Design */,
+				471B3398D8EEBC74CDE5E508 /* Goals */,
 			);
 			path = BucketNest;
 			sourceTree = "<group>";
@@ -71,6 +76,15 @@
 				62510A93DA72E823DB9BA297 /* BucketNest.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		471B3398D8EEBC74CDE5E508 /* Goals */ = {
+			isa = PBXGroup;
+			children = (
+				B998AF647804F6B697C0F21C /* Goal.swift */,
+				B2392A55DE674D54FDB15EF9 /* GoalStore.swift */,
+			);
+			path = Goals;
 			sourceTree = "<group>";
 		};
 		7D7E7A8635F9F122E75594E8 /* App */ = {
@@ -219,6 +233,8 @@
 				D185CFB5E67D0D7659C3EFDB /* BucketNestApp.swift in Sources */,
 				0103F0331E528E5F1BE951BA /* Colors.swift in Sources */,
 				C93C6B12CAE103475AEC4D50 /* FirebaseSetup.swift in Sources */,
+				05F0B42DD2C6B1A445C72DA5 /* Goal.swift in Sources */,
+				68A437CFD917D12F68F5E3FC /* GoalStore.swift in Sources */,
 				48609DF548095F5DE7866A6B /* Pearl.swift in Sources */,
 				31F531182169D508EC34BC48 /* RootView.swift in Sources */,
 				300347B28D52B09AAB0FB317 /* Theme.swift in Sources */,

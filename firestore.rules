@@ -1,0 +1,50 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Each signed-in user can only see and change the goals under their own uid.
+    match /users/{userId}/goals/{goalId} {
+
+      function isOwner() {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      function isValidGoal() {
+        let goal = request.resource.data;
+        return goal.keys().hasOnly(['title', 'description', 'category', 'priority', 'targetDate',
+                                    'status', 'steps', 'achievedAt', 'memoryNote', 'createdAt', 'updatedAt'])
+          && goal.keys().hasAll(['title', 'description', 'category', 'priority', 'status', 'steps',
+                                 'createdAt', 'updatedAt'])
+          && goal.title is string
+          && goal.title.size() > 0
+          && goal.title.size() <= 100
+          && goal.description is string
+          && goal.description.size() <= 1000
+          && goal.category in ['travel', 'adventure', 'learning', 'food', 'personal']
+          && goal.priority in ['low', 'medium', 'high']
+          && (goal.get('targetDate', null) == null || goal.targetDate is timestamp)
+          && goal.status in ['pending', 'achieved']
+          && goal.steps is list
+          && goal.steps.size() <= 50
+          // An achieved goal always says when it was achieved.
+          && (goal.status == 'pending' || goal.get('achievedAt', null) is timestamp)
+          && (goal.get('achievedAt', null) == null || goal.achievedAt is timestamp)
+          && (goal.get('memoryNote', '') is string && goal.get('memoryNote', '').size() <= 500)
+          && goal.updatedAt == request.time;
+      }
+
+      allow read, delete: if isOwner();
+
+      allow create: if isOwner()
+        && isValidGoal()
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if isOwner()
+        && isValidGoal()
+        && request.resource.data.createdAt == resource.data.createdAt;
+    }
+
+    // Everything else is closed.
+  }
+}
