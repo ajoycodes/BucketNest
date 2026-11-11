@@ -1,0 +1,80 @@
+name: BucketNest
+options:
+  bundleIdPrefix: com.ajoy
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    from: "13.1.1"
+  GoogleSignIn:
+    url: https://github.com/google/GoogleSignIn-iOS
+    from: "10.1.0"
+targets:
+  BucketNest:
+    type: application
+    platform: iOS
+    sources:
+      - path: BucketNest
+        # Kept out of git and out of the project file, so a fresh clone still
+        # builds. The script below copies it into the app when it exists.
+        excludes:
+          - GoogleService-Info.plist
+    postCompileScripts:
+      - name: Copy Firebase config if present
+        basedOnDependencyAnalysis: false
+        script: |
+          PLIST="${SRCROOT}/BucketNest/GoogleService-Info.plist"
+          if [ -f "$PLIST" ]; then
+            cp "$PLIST" "${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist"
+            REVERSED=$(/usr/libexec/PlistBuddy -c "Print :REVERSED_CLIENT_ID" "$PLIST" 2>/dev/null)
+            if [ -n "$REVERSED" ] && [ "$REVERSED" != "$GOOGLE_URL_SCHEME" ]; then
+              echo "warning: GOOGLE_URL_SCHEME in project.yml doesn't match REVERSED_CLIENT_ID in GoogleService-Info.plist, so the Google button is hidden."
+            fi
+          else
+            echo "warning: BucketNest/GoogleService-Info.plist not found. The app will show the Connect Firebase screen."
+          fi
+    dependencies:
+      - package: Firebase
+        product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseFirestore
+      - package: GoogleSignIn
+        product: GoogleSignIn
+    info:
+      path: BucketNest/Info.plist
+      properties:
+        # Google sign-in returns to the app through this URL scheme.
+        CFBundleURLTypes:
+          - CFBundleURLName: google
+            CFBundleURLSchemes:
+              - $(GOOGLE_URL_SCHEME)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ajoy.bucketnest
+        # REVERSED_CLIENT_ID from GoogleService-Info.plist (bucketnest-ios). Change it when
+        # connecting another Firebase project; without a match the Google button is hidden.
+        GOOGLE_URL_SCHEME: com.googleusercontent.apps.982121644300-f9vuis9id7bfse0hh33lt9bhoo1cpbgj
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: BucketNest
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        OTHER_LDFLAGS: -ObjC
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_PREVIEWS: YES
+        # The copy script reads a file that may not exist, so it can't be sandboxed.
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    scheme:
+      # Tick this in Product > Scheme > Edit Scheme > Arguments to run against
+      # the local Firebase emulators instead of the real project.
+      commandLineArguments:
+        "-useEmulators": false

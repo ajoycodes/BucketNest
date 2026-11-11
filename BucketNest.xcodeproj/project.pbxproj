@@ -1,0 +1,420 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A33DFEBB2EF7530E9A1FC696 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 704641DFEA2041D4EE1E4664 /* FirebaseAuth */; };
+		C883A053F1EA1118D094F977 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 8F99B6F1DA3CFD1FDF5404F0 /* GoogleSignIn */; };
+		C93C6B12CAE103475AEC4D50 /* FirebaseSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA29485379D23610E87E3F46 /* FirebaseSetup.swift */; };
+		D185CFB5E67D0D7659C3EFDB /* BucketNestApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 108489C9CCE514DA2FB9CEE2 /* BucketNestApp.swift */; };
+		F16C64B5A70DD25F861F0FAE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3494E9E67797A34CAC4EAA6C /* Assets.xcassets */; };
+		FEFC923252AEABD389E983B5 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 249F39ABE3AF42D248D372D5 /* FirebaseFirestore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		108489C9CCE514DA2FB9CEE2 /* BucketNestApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BucketNestApp.swift; sourceTree = "<group>"; };
+		2550EE054D5B6A0B63357EC3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		3494E9E67797A34CAC4EAA6C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		62510A93DA72E823DB9BA297 /* BucketNest.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BucketNest.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FA29485379D23610E87E3F46 /* FirebaseSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseSetup.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6B742F9402295F1F7569EB07 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A33DFEBB2EF7530E9A1FC696 /* FirebaseAuth in Frameworks */,
+				FEFC923252AEABD389E983B5 /* FirebaseFirestore in Frameworks */,
+				C883A053F1EA1118D094F977 /* GoogleSignIn in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2F9EA54F6C4A8C1A522EB9ED /* BucketNest */ = {
+			isa = PBXGroup;
+			children = (
+				3494E9E67797A34CAC4EAA6C /* Assets.xcassets */,
+				2550EE054D5B6A0B63357EC3 /* Info.plist */,
+				7D7E7A8635F9F122E75594E8 /* App */,
+			);
+			path = BucketNest;
+			sourceTree = "<group>";
+		};
+		316BE8CD9493B5A6EADEB6E0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				62510A93DA72E823DB9BA297 /* BucketNest.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7D7E7A8635F9F122E75594E8 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				108489C9CCE514DA2FB9CEE2 /* BucketNestApp.swift */,
+				FA29485379D23610E87E3F46 /* FirebaseSetup.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		CAB508FFA7F5EF6852481602 = {
+			isa = PBXGroup;
+			children = (
+				2F9EA54F6C4A8C1A522EB9ED /* BucketNest */,
+				316BE8CD9493B5A6EADEB6E0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F233AFE41DE71BBAC6136F15 /* BucketNest */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 18EDE67C03FD997EA9B6AB98 /* Build configuration list for PBXNativeTarget "BucketNest" */;
+			buildPhases = (
+				99065C5C75905A4D7FAE51F2 /* Sources */,
+				7B259035546215CBD1EE8BF9 /* Copy Firebase config if present */,
+				121919F12F41BFD5FD7ADE2C /* Resources */,
+				6B742F9402295F1F7569EB07 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BucketNest;
+			packageProductDependencies = (
+				704641DFEA2041D4EE1E4664 /* FirebaseAuth */,
+				249F39ABE3AF42D248D372D5 /* FirebaseFirestore */,
+				8F99B6F1DA3CFD1FDF5404F0 /* GoogleSignIn */,
+			);
+			productName = BucketNest;
+			productReference = 62510A93DA72E823DB9BA297 /* BucketNest.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9F9D3C82F40C6D039240170A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					F233AFE41DE71BBAC6136F15 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 647E0A7E69FAB30C9184A8AB /* Build configuration list for PBXProject "BucketNest" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = CAB508FFA7F5EF6852481602;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				0E641C68400ACAF53840C223 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				F531424FC7E9AAADC4821A92 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 316BE8CD9493B5A6EADEB6E0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F233AFE41DE71BBAC6136F15 /* BucketNest */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		121919F12F41BFD5FD7ADE2C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F16C64B5A70DD25F861F0FAE /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		7B259035546215CBD1EE8BF9 /* Copy Firebase config if present */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Copy Firebase config if present";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "PLIST=\"${SRCROOT}/BucketNest/GoogleService-Info.plist\"\nif [ -f \"$PLIST\" ]; then\n  cp \"$PLIST\" \"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleService-Info.plist\"\n  REVERSED=$(/usr/libexec/PlistBuddy -c \"Print :REVERSED_CLIENT_ID\" \"$PLIST\" 2>/dev/null)\n  if [ -n \"$REVERSED\" ] && [ \"$REVERSED\" != \"$GOOGLE_URL_SCHEME\" ]; then\n    echo \"warning: GOOGLE_URL_SCHEME in project.yml doesn't match REVERSED_CLIENT_ID in GoogleService-Info.plist, so the Google button is hidden.\"\n  fi\nelse\n  echo \"warning: BucketNest/GoogleService-Info.plist not found. The app will show the Connect Firebase screen.\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		99065C5C75905A4D7FAE51F2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D185CFB5E67D0D7659C3EFDB /* BucketNestApp.swift in Sources */,
+				C93C6B12CAE103475AEC4D50 /* FirebaseSetup.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1D92820F7E4C26701584F19C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				GOOGLE_URL_SCHEME = "com.googleusercontent.apps.982121644300-f9vuis9id7bfse0hh33lt9bhoo1cpbgj";
+				INFOPLIST_FILE = BucketNest/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = BucketNest;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = com.ajoy.bucketnest;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		54A307BF6880FBAE043093E0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				GOOGLE_URL_SCHEME = "com.googleusercontent.apps.982121644300-f9vuis9id7bfse0hh33lt9bhoo1cpbgj";
+				INFOPLIST_FILE = BucketNest/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = BucketNest;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = "-ObjC";
+				PRODUCT_BUNDLE_IDENTIFIER = com.ajoy.bucketnest;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		AFEC95E9B908A92D98957B10 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		F5A64DEE31C2CE74906C26EC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		18EDE67C03FD997EA9B6AB98 /* Build configuration list for PBXNativeTarget "BucketNest" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1D92820F7E4C26701584F19C /* Debug */,
+				54A307BF6880FBAE043093E0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		647E0A7E69FAB30C9184A8AB /* Build configuration list for PBXProject "BucketNest" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F5A64DEE31C2CE74906C26EC /* Debug */,
+				AFEC95E9B908A92D98957B10 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		0E641C68400ACAF53840C223 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.1.1;
+			};
+		};
+		F531424FC7E9AAADC4821A92 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 10.1.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		249F39ABE3AF42D248D372D5 /* FirebaseFirestore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0E641C68400ACAF53840C223 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseFirestore;
+		};
+		704641DFEA2041D4EE1E4664 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 0E641C68400ACAF53840C223 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		8F99B6F1DA3CFD1FDF5404F0 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F531424FC7E9AAADC4821A92 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 9F9D3C82F40C6D039240170A /* Project object */;
+}
