@@ -9,25 +9,33 @@
 /* Begin PBXBuildFile section */
 		0103F0331E528E5F1BE951BA /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B57470E68D057E6D85E294E /* Colors.swift */; };
 		300347B28D52B09AAB0FB317 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61553B688DF7E4820898722B /* Theme.swift */; };
+		31F531182169D508EC34BC48 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06C873D1C87947D5861FFB45 /* RootView.swift */; };
 		48609DF548095F5DE7866A6B /* Pearl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F509C1C8A11EE1DDBD547A8 /* Pearl.swift */; };
 		65FEA52FA05C56A8B8748808 /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01C40E158548B1C843EBFC61 /* Typography.swift */; };
+		7B78E5174A8E14B3E0B1CB45 /* AuthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B9011FA017462F6DAADDDDE /* AuthStore.swift */; };
 		A33DFEBB2EF7530E9A1FC696 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 704641DFEA2041D4EE1E4664 /* FirebaseAuth */; };
 		C883A053F1EA1118D094F977 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 8F99B6F1DA3CFD1FDF5404F0 /* GoogleSignIn */; };
 		C93C6B12CAE103475AEC4D50 /* FirebaseSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA29485379D23610E87E3F46 /* FirebaseSetup.swift */; };
 		D185CFB5E67D0D7659C3EFDB /* BucketNestApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 108489C9CCE514DA2FB9CEE2 /* BucketNestApp.swift */; };
+		D4ECB8421B183A61B388B63F /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E46E5A808438BB1181023558 /* AuthView.swift */; };
+		DBD3C4198AB3E25F3CB72302 /* AccountSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 738B591B88A4423B5D844141 /* AccountSheet.swift */; };
 		F16C64B5A70DD25F861F0FAE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3494E9E67797A34CAC4EAA6C /* Assets.xcassets */; };
 		FEFC923252AEABD389E983B5 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 249F39ABE3AF42D248D372D5 /* FirebaseFirestore */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		01C40E158548B1C843EBFC61 /* Typography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
+		06C873D1C87947D5861FFB45 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		108489C9CCE514DA2FB9CEE2 /* BucketNestApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BucketNestApp.swift; sourceTree = "<group>"; };
 		2550EE054D5B6A0B63357EC3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		3494E9E67797A34CAC4EAA6C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		61553B688DF7E4820898722B /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		62510A93DA72E823DB9BA297 /* BucketNest.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BucketNest.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		738B591B88A4423B5D844141 /* AccountSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountSheet.swift; sourceTree = "<group>"; };
 		7F509C1C8A11EE1DDBD547A8 /* Pearl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pearl.swift; sourceTree = "<group>"; };
+		8B9011FA017462F6DAADDDDE /* AuthStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthStore.swift; sourceTree = "<group>"; };
 		9B57470E68D057E6D85E294E /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
+		E46E5A808438BB1181023558 /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
 		FA29485379D23610E87E3F46 /* FirebaseSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseSetup.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -51,6 +59,7 @@
 				3494E9E67797A34CAC4EAA6C /* Assets.xcassets */,
 				2550EE054D5B6A0B63357EC3 /* Info.plist */,
 				7D7E7A8635F9F122E75594E8 /* App */,
+				BFF6F2F9E4F2B912F156EEEA /* Auth */,
 				D77E6ECCF32E088A59941925 /* Design */,
 			);
 			path = BucketNest;
@@ -69,8 +78,19 @@
 			children = (
 				108489C9CCE514DA2FB9CEE2 /* BucketNestApp.swift */,
 				FA29485379D23610E87E3F46 /* FirebaseSetup.swift */,
+				06C873D1C87947D5861FFB45 /* RootView.swift */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		BFF6F2F9E4F2B912F156EEEA /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				738B591B88A4423B5D844141 /* AccountSheet.swift */,
+				8B9011FA017462F6DAADDDDE /* AuthStore.swift */,
+				E46E5A808438BB1181023558 /* AuthView.swift */,
+			);
+			path = Auth;
 			sourceTree = "<group>";
 		};
 		CAB508FFA7F5EF6852481602 = {
@@ -193,10 +213,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DBD3C4198AB3E25F3CB72302 /* AccountSheet.swift in Sources */,
+				7B78E5174A8E14B3E0B1CB45 /* AuthStore.swift in Sources */,
+				D4ECB8421B183A61B388B63F /* AuthView.swift in Sources */,
 				D185CFB5E67D0D7659C3EFDB /* BucketNestApp.swift in Sources */,
 				0103F0331E528E5F1BE951BA /* Colors.swift in Sources */,
 				C93C6B12CAE103475AEC4D50 /* FirebaseSetup.swift in Sources */,
 				48609DF548095F5DE7866A6B /* Pearl.swift in Sources */,
+				31F531182169D508EC34BC48 /* RootView.swift in Sources */,
 				300347B28D52B09AAB0FB317 /* Theme.swift in Sources */,
 				65FEA52FA05C56A8B8748808 /* Typography.swift in Sources */,
 			);
