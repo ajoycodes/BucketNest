@@ -9,12 +9,16 @@
 /* Begin PBXBuildFile section */
 		0103F0331E528E5F1BE951BA /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B57470E68D057E6D85E294E /* Colors.swift */; };
 		05F0B42DD2C6B1A445C72DA5 /* Goal.swift in Sources */ = {isa = PBXBuildFile; fileRef = B998AF647804F6B697C0F21C /* Goal.swift */; };
+		2D51069B19609280F47B9F1C /* GoalRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D26DB9B86AFB6057B2AF5A5 /* GoalRow.swift */; };
 		300347B28D52B09AAB0FB317 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61553B688DF7E4820898722B /* Theme.swift */; };
 		31F531182169D508EC34BC48 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06C873D1C87947D5861FFB45 /* RootView.swift */; };
 		48609DF548095F5DE7866A6B /* Pearl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F509C1C8A11EE1DDBD547A8 /* Pearl.swift */; };
+		5F6EA14AA1901E18649A1588 /* GoalFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEB1865C8016A479DD4A2324 /* GoalFilter.swift */; };
+		61569F30A2B1A6D2B6CA6F4C /* GoalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20B7C9CD39F66CC3A37741E4 /* GoalsView.swift */; };
 		65FEA52FA05C56A8B8748808 /* Typography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01C40E158548B1C843EBFC61 /* Typography.swift */; };
 		68A437CFD917D12F68F5E3FC /* GoalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2392A55DE674D54FDB15EF9 /* GoalStore.swift */; };
 		7B78E5174A8E14B3E0B1CB45 /* AuthStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B9011FA017462F6DAADDDDE /* AuthStore.swift */; };
+		9601107138F88C43D6F50FAF /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDEA65C7C1B04929715D3455 /* MainTabView.swift */; };
 		A33DFEBB2EF7530E9A1FC696 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = 704641DFEA2041D4EE1E4664 /* FirebaseAuth */; };
 		C883A053F1EA1118D094F977 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = 8F99B6F1DA3CFD1FDF5404F0 /* GoogleSignIn */; };
 		C93C6B12CAE103475AEC4D50 /* FirebaseSetup.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA29485379D23610E87E3F46 /* FirebaseSetup.swift */; };
@@ -29,8 +33,10 @@
 		01C40E158548B1C843EBFC61 /* Typography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typography.swift; sourceTree = "<group>"; };
 		06C873D1C87947D5861FFB45 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
 		108489C9CCE514DA2FB9CEE2 /* BucketNestApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BucketNestApp.swift; sourceTree = "<group>"; };
+		20B7C9CD39F66CC3A37741E4 /* GoalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalsView.swift; sourceTree = "<group>"; };
 		2550EE054D5B6A0B63357EC3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		3494E9E67797A34CAC4EAA6C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3D26DB9B86AFB6057B2AF5A5 /* GoalRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalRow.swift; sourceTree = "<group>"; };
 		61553B688DF7E4820898722B /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		62510A93DA72E823DB9BA297 /* BucketNest.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = BucketNest.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		738B591B88A4423B5D844141 /* AccountSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountSheet.swift; sourceTree = "<group>"; };
@@ -39,6 +45,8 @@
 		9B57470E68D057E6D85E294E /* Colors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Colors.swift; sourceTree = "<group>"; };
 		B2392A55DE674D54FDB15EF9 /* GoalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalStore.swift; sourceTree = "<group>"; };
 		B998AF647804F6B697C0F21C /* Goal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Goal.swift; sourceTree = "<group>"; };
+		BDEA65C7C1B04929715D3455 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		BEB1865C8016A479DD4A2324 /* GoalFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalFilter.swift; sourceTree = "<group>"; };
 		E46E5A808438BB1181023558 /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
 		FA29485379D23610E87E3F46 /* FirebaseSetup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FirebaseSetup.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -82,7 +90,10 @@
 			isa = PBXGroup;
 			children = (
 				B998AF647804F6B697C0F21C /* Goal.swift */,
+				BEB1865C8016A479DD4A2324 /* GoalFilter.swift */,
+				3D26DB9B86AFB6057B2AF5A5 /* GoalRow.swift */,
 				B2392A55DE674D54FDB15EF9 /* GoalStore.swift */,
+				20B7C9CD39F66CC3A37741E4 /* GoalsView.swift */,
 			);
 			path = Goals;
 			sourceTree = "<group>";
@@ -92,6 +103,7 @@
 			children = (
 				108489C9CCE514DA2FB9CEE2 /* BucketNestApp.swift */,
 				FA29485379D23610E87E3F46 /* FirebaseSetup.swift */,
+				BDEA65C7C1B04929715D3455 /* MainTabView.swift */,
 				06C873D1C87947D5861FFB45 /* RootView.swift */,
 			);
 			path = App;
@@ -234,7 +246,11 @@
 				0103F0331E528E5F1BE951BA /* Colors.swift in Sources */,
 				C93C6B12CAE103475AEC4D50 /* FirebaseSetup.swift in Sources */,
 				05F0B42DD2C6B1A445C72DA5 /* Goal.swift in Sources */,
+				5F6EA14AA1901E18649A1588 /* GoalFilter.swift in Sources */,
+				2D51069B19609280F47B9F1C /* GoalRow.swift in Sources */,
 				68A437CFD917D12F68F5E3FC /* GoalStore.swift in Sources */,
+				61569F30A2B1A6D2B6CA6F4C /* GoalsView.swift in Sources */,
+				9601107138F88C43D6F50FAF /* MainTabView.swift in Sources */,
 				48609DF548095F5DE7866A6B /* Pearl.swift in Sources */,
 				31F531182169D508EC34BC48 /* RootView.swift in Sources */,
 				300347B28D52B09AAB0FB317 /* Theme.swift in Sources */,
