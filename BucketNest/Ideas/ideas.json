@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "ideas": [
+    { "id": "travel-northern-lights", "category": "travel", "title": "See the northern lights", "description": "Stand under a clear winter sky far up north and watch green light ripple overhead." },
+    { "id": "travel-night-train", "category": "travel", "title": "Ride a night train", "description": "Fall asleep in one country and wake up in another, with breakfast rolling past the window." },
+    { "id": "travel-spring-temples", "category": "travel", "title": "Kyoto in cherry season", "description": "Walk old temple paths in the week the blossom opens and the city turns pink." },
+    { "id": "travel-coast-road", "category": "travel", "title": "Drive a coast road", "description": "Pick a long coastal route, give it a week, and stop wherever the view asks you to." },
+    { "id": "travel-desert-camp", "category": "travel", "title": "Sleep in a desert camp", "description": "Spend a night among the dunes, far from city light, counting shooting stars." },
+    { "id": "travel-island-ferries", "category": "travel", "title": "Island-hop by ferry", "description": "Sketch a loose route through a chain of islands and let the timetable set the pace." },
+    { "id": "travel-month-abroad", "category": "travel", "title": "Live abroad for a month", "description": "Rent a small flat in a new city and shop, cook and wander like you live there." },
+    { "id": "travel-every-continent", "category": "travel", "title": "Visit every continent", "description": "Keep a map on the wall and fill in all seven, one trip at a time." },
+
+    { "id": "adventure-surf", "category": "adventure", "title": "Learn to surf", "description": "Take lessons until you can catch a green wave and ride it all the way in." },
+    { "id": "adventure-scuba", "category": "adventure", "title": "Dive a coral reef", "description": "Get your diving licence and spend an hour underwater with fish all around you." },
+    { "id": "adventure-skydive", "category": "adventure", "title": "Do a tandem skydive", "description": "Step out of a plane strapped to an instructor and feel a minute of free fall." },
+    { "id": "adventure-summit", "category": "adventure", "title": "Climb a real mountain", "description": "Train for a summit that takes a full day to reach, then stand on the top." },
+    { "id": "adventure-balloon", "category": "adventure", "title": "Fly in a hot-air balloon", "description": "Drift over fields at dawn, with only the burner breaking the quiet." },
+    { "id": "adventure-sea-kayak", "category": "adventure", "title": "Paddle a sea kayak", "description": "Spend a calm day on open water, close enough to see seals on the rocks." },
+    { "id": "adventure-wild-camp", "category": "adventure", "title": "Sleep under the stars", "description": "Camp somewhere wild with no tent, just a sleeping bag and a clear night." },
+    { "id": "adventure-glacier-lake", "category": "adventure", "title": "Swim in a glacier lake", "description": "Take a short, freezing dip in clear water that came down from the ice." },
+
+    { "id": "learning-language", "category": "learning", "title": "Speak a new language", "description": "Practise until you can hold a relaxed half-hour chat with a native speaker." },
+    { "id": "learning-piano", "category": "learning", "title": "Play one song on piano", "description": "Learn a single piece from start to finish and play it for someone you love." },
+    { "id": "learning-pottery", "category": "learning", "title": "Take a pottery class", "description": "Throw a bowl on the wheel, have it fired, and use it at home every day." },
+    { "id": "learning-fifty-books", "category": "learning", "title": "Read 50 books in a year", "description": "Keep a running list, mix in genres you never pick, and swap favourites with friends." },
+    { "id": "learning-build-app", "category": "learning", "title": "Build your own app", "description": "Make a small app that fixes one real annoyance in your own life." },
+    { "id": "learning-portraits", "category": "learning", "title": "Draw a good portrait", "description": "Sketch faces every week until a friend recognises themselves on the page." },
+    { "id": "learning-first-aid", "category": "learning", "title": "Get a first aid certificate", "description": "Take a course so you stay calm and useful when someone needs help." },
+    { "id": "learning-sailing", "category": "learning", "title": "Learn to sail", "description": "Take lessons, then skipper a small boat on your own on a breezy afternoon." },
+
+    { "id": "food-tasting-menu", "category": "food", "title": "Cook a tasting menu", "description": "Plan, shop for and cook seven small courses for the people you love most." },
+    { "id": "food-sourdough", "category": "food", "title": "Bake real sourdough", "description": "Keep a starter alive for weeks and bake a loaf with a crackling crust." },
+    { "id": "food-street-market", "category": "food", "title": "Eat at a night market", "description": "Walk from stall to stall for an evening and try dishes you can't name yet." },
+    { "id": "food-class-abroad", "category": "food", "title": "Take a cooking class abroad", "description": "Learn a regional dish from a home cook in the place it comes from." },
+    { "id": "food-fresh-pasta", "category": "food", "title": "Make pasta by hand", "description": "Mix flour and eggs on the counter and roll out ribbons without a machine." },
+    { "id": "food-grow-dinner", "category": "food", "title": "Grow your own dinner", "description": "Plant a small vegetable patch and cook one meal entirely from what it gives you." },
+    { "id": "food-chefs-counter", "category": "food", "title": "Eat at a chef's counter", "description": "Book the seats facing the kitchen and watch every plate being made." },
+    { "id": "food-sushi", "category": "food", "title": "Roll your own sushi", "description": "Learn to season the rice properly and roll a tray of maki at home." },
+
+    { "id": "personal-marathon", "category": "personal", "title": "Run a marathon", "description": "Build up over months, then run the whole 42 kilometres and cross the line." },
+    { "id": "personal-future-letter", "category": "personal", "title": "Write to your future self", "description": "Describe your life today, seal the letter, and open it in ten years." },
+    { "id": "personal-volunteer", "category": "personal", "title": "Volunteer every month", "description": "Find a cause you care about and give it a few hours each month for a year." },
+    { "id": "personal-plant-tree", "category": "personal", "title": "Plant a tree", "description": "Plant one somewhere you can visit, and watch it grow taller than you." },
+    { "id": "personal-phone-free", "category": "personal", "title": "Spend a week offline", "description": "Switch your phone off for seven days and notice what fills the time instead." },
+    { "id": "personal-journal", "category": "personal", "title": "Keep a journal for a year", "description": "Write a few honest lines every night, even on the boring days." },
+    { "id": "personal-meditate", "category": "personal", "title": "Meditate for 30 days", "description": "Sit quietly for ten minutes every morning for a month without missing one." },
+    { "id": "personal-old-friend", "category": "personal", "title": "Reconnect with an old friend", "description": "Call someone you've drifted away from and plan a whole day together." }
+  ]
+}
