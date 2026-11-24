@@ -34,6 +34,7 @@
 		DBD3C4198AB3E25F3CB72302 /* AccountSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 738B591B88A4423B5D844141 /* AccountSheet.swift */; };
 		E2B8E59B41D6179DC7258B36 /* IdeasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB07E6E949211DEF32A5FFC7 /* IdeasView.swift */; };
 		F16C64B5A70DD25F861F0FAE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3494E9E67797A34CAC4EAA6C /* Assets.xcassets */; };
+		FDB342609433DCECAD948481 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDE62C538456961A7247A261 /* DashboardView.swift */; };
 		FEFC923252AEABD389E983B5 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = 249F39ABE3AF42D248D372D5 /* FirebaseFirestore */; };
 /* End PBXBuildFile section */
 
@@ -60,6 +61,7 @@
 		B998AF647804F6B697C0F21C /* Goal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Goal.swift; sourceTree = "<group>"; };
 		BDEA65C7C1B04929715D3455 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
 		BEB1865C8016A479DD4A2324 /* GoalFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalFilter.swift; sourceTree = "<group>"; };
+		CDE62C538456961A7247A261 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
 		E2735E01AEA34FECE2F53419 /* GoalDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalDetailView.swift; sourceTree = "<group>"; };
 		E38C56F04B5A6B029A5A9908 /* ideas.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = ideas.json; sourceTree = "<group>"; };
 		E46E5A808438BB1181023558 /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
@@ -89,6 +91,7 @@
 				7386DAB8A312990D79560471 /* Achieved */,
 				7D7E7A8635F9F122E75594E8 /* App */,
 				BFF6F2F9E4F2B912F156EEEA /* Auth */,
+				B874554512C02F1F2675CAA3 /* Dashboard */,
 				D77E6ECCF32E088A59941925 /* Design */,
 				471B3398D8EEBC74CDE5E508 /* Goals */,
 				F499B1DDFAC0E0DA8FB96D6D /* Ideas */,
@@ -137,6 +140,14 @@
 				06C873D1C87947D5861FFB45 /* RootView.swift */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		B874554512C02F1F2675CAA3 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				CDE62C538456961A7247A261 /* DashboardView.swift */,
+			);
+			path = Dashboard;
 			sourceTree = "<group>";
 		};
 		BFF6F2F9E4F2B912F156EEEA /* Auth */ = {
@@ -287,6 +298,7 @@
 				D4ECB8421B183A61B388B63F /* AuthView.swift in Sources */,
 				D185CFB5E67D0D7659C3EFDB /* BucketNestApp.swift in Sources */,
 				0103F0331E528E5F1BE951BA /* Colors.swift in Sources */,
+				FDB342609433DCECAD948481 /* DashboardView.swift in Sources */,
 				C93C6B12CAE103475AEC4D50 /* FirebaseSetup.swift in Sources */,
 				05F0B42DD2C6B1A445C72DA5 /* Goal.swift in Sources */,
 				B98100F71A7AAF6C97B6ADB0 /* GoalDetailView.swift in Sources */,
