@@ -43,6 +43,34 @@ service cloud.firestore {
       allow update: if isOwner()
         && isValidGoal()
         && request.resource.data.createdAt == resource.data.createdAt;
+
+      // A goal's photos. Each photo is a small copy here (for grids and cards)...
+      match /photos/{photoId} {
+        allow read, delete: if isOwner();
+        allow create: if isOwner()
+          && request.resource.data.keys().hasOnly(['thumb', 'width', 'height', 'createdAt'])
+          && request.resource.data.keys().hasAll(['thumb', 'width', 'height', 'createdAt'])
+          && request.resource.data.thumb is bytes
+          && request.resource.data.thumb.size() <= 300000
+          && request.resource.data.width is int
+          && request.resource.data.width > 0 && request.resource.data.width <= 4096
+          && request.resource.data.height is int
+          && request.resource.data.height > 0 && request.resource.data.height <= 4096
+          && request.resource.data.createdAt == request.time
+          // Only on a goal that exists.
+          && exists(/databases/$(database)/documents/users/$(userId)/goals/$(goalId));
+        // Photos are replaced, never edited.
+      }
+
+      // ...and a large copy here, written in the same batch and read only when opened.
+      match /photoFiles/{photoId} {
+        allow read, delete: if isOwner();
+        allow create: if isOwner()
+          && request.resource.data.keys().hasOnly(['data'])
+          && request.resource.data.data is bytes
+          && request.resource.data.data.size() <= 900000
+          && existsAfter(/databases/$(database)/documents/users/$(userId)/goals/$(goalId)/photos/$(photoId));
+      }
     }
 
     // Everything else is closed.
