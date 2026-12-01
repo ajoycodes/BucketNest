@@ -130,16 +130,19 @@ enum CapsuleSize {
 }
 
 /// The primary button: an ink capsule (black, white in dark mode).
+/// `fill: .alert` makes it the red button for an action that can't be undone.
 struct InkButtonStyle: ButtonStyle {
     var size: CapsuleSize = .wide
+    var fill: Color = .ink
 
     func makeBody(configuration: Configuration) -> some View {
-        Face(configuration: configuration, size: size)
+        Face(configuration: configuration, size: size, fill: fill)
     }
 
     private struct Face: View {
         let configuration: ButtonStyleConfiguration
         let size: CapsuleSize
+        let fill: Color
         @Environment(\.isEnabled) private var isEnabled
 
         var body: some View {
@@ -149,7 +152,7 @@ struct InkButtonStyle: ButtonStyle {
                 .lineLimit(1)
                 .padding(.horizontal, size.padding)
                 .frame(maxWidth: size == .wide ? .infinity : nil, minHeight: size.height)
-                .background(Color.ink, in: Capsule())
+                .background(fill, in: Capsule())
                 .contentShape(Capsule())
                 .opacity(isEnabled ? 1 : 0.35)
                 .pressEffect(configuration.isPressed, scale: 0.97)

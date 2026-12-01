@@ -30,6 +30,8 @@ SwiftUI, iOS 17+, iPhone, light and dark mode. Firebase iOS SDK 13 (Firebase Aut
 | --- | --- | --- |
 | **Continue with Google** | Under **Log In** on the first screen. Google's account chooser opens, then Firebase signs you in with that Google account; the same button works for a new or a returning user. The button only shows when the Firebase config has a Google client and the app has its URL scheme (see Firebase setup). | `Auth/AuthStore.swift` (`signInWithGoogle`), `Auth/AuthView.swift` |
 | **Account sheet** | Tap your initial, top right of every tab: your email, whether you signed in with email or Google, your goals / achieved / steps done, when you joined, and **Log Out** (asks first). | `Auth/AccountSheet.swift` |
+| **Forgot password** | **Forgot password?** under the password field on the Log In side. It emails a reset link to the address typed above. The message is the same whether or not the address has an account, so the screen can't be used to find out who uses BucketNest. | `Auth/AuthView.swift` (`sendReset`), `AuthStore.sendPasswordReset` |
+| **Delete account** | **Delete Account** at the bottom of the account sheet. It says how many goals will go, then asks for your password (or opens Google's chooser for a Google account), because Firebase only deletes an account after a fresh sign-in. It deletes every goal with its photos first and the account last, so a failure never leaves an account with half its goals gone. App Store rules require this for any app with sign-up. | `Auth/AccountSheet.swift` (`DeleteAccountSheet`), `AuthStore.deleteAccount`, `AccountData.deleteAll` |
 | **Photos on achieved goals** | Up to four photos per goal, from the photo library. Add them in the **Mark as achieved** sheet or in the **Photos** card on an achieved goal's page; tap one to see it full screen, swipe between them, and delete with the bin. The first photo is the cover of the goal's card in the **Achieved** tab. Photos stay with the goal if it's moved back to pending, and are deleted with it. | `Photos/GoalPhotos.swift`, `Photos/PhotoViews.swift`, `Goals/AchieveSheet.swift`, `Achieved/AchievedView.swift` |
 
 <p>
@@ -147,7 +149,7 @@ users/{uid}/goals/{goalId}/photoFiles/{photoId}
   data:       bytes      JPEG, long edge up to 2048 px, at most 900 KB (full screen)
 ```
 
-A Firestore document holds at most 1 MiB, so each picked photo (HEIC, JPEG or PNG, any size) is shrunk on the phone first (`PhotoEncoder`). Grids and the Achieved cards only read the small copies; the large one is downloaded when a photo is opened. Firestore doesn't delete sub-collections with their document, so deleting a goal also deletes its photos (`GoalStore.deletePhotos`).
+A Firestore document holds at most 1 MiB, so each picked photo (HEIC, JPEG or PNG, any size) is shrunk on the phone first (`PhotoEncoder`). Grids and the Achieved cards only read the small copies; the large one is downloaded when a photo is opened. Firestore doesn't delete sub-collections with their document, so deleting a goal also deletes its photos (`GoalStore.deletePhotos`), and deleting the account deletes every goal's photos before the goal itself (`AccountData.deleteAll`).
 
 The app reads `users/{currentUser.uid}/goals` with a live snapshot listener (`GoalStore.startListening`), so adds, edits, ticks and deletes show up straight away, including changes made on another device. Steps are stored inside their goal, and every step change writes the whole `steps` array.
 

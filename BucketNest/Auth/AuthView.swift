@@ -16,7 +16,10 @@ struct AuthView: View {
     @State private var password = ""
     @State private var confirm = ""
     @State private var problem: AuthProblem?
+    /// A good-news line, such as "reset link sent".
+    @State private var notice: String?
     @State private var isBusy = false
+    @State private var resetBusy = false
     @State private var googleBusy = false
     @FocusState private var focus: AuthField?
 
@@ -34,10 +37,14 @@ struct AuthView: View {
         }
         .onChange(of: mode) {
             problem = nil
+            notice = nil
             confirm = ""
         }
         // Editing the field an error is about clears the error.
-        .onChange(of: email) { clearProblem(for: .email) }
+        .onChange(of: email) {
+            clearProblem(for: .email)
+            notice = nil
+        }
         .onChange(of: password) { clearProblem(for: .password) }
         .onChange(of: confirm) { clearProblem(for: .confirm) }
     }
@@ -109,6 +116,23 @@ struct AuthView: View {
                 .pearlField(icon: "lock")
             errorLine(for: .password)
 
+            if !isRegistering {
+                Button(action: sendReset) {
+                    Text("Forgot password?")
+                        .font(.ui(.footnote).weight(.medium))
+                        .foregroundStyle(Color.inkSoft)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .contentShape(Rectangle())
+                        .opacity(resetBusy ? 0.4 : 1)
+                }
+                .buttonStyle(.pressable(0.95))
+                .disabled(resetBusy || isBusy || googleBusy)
+                .frame(maxWidth: .infinity, alignment: .trailing)
+                .accessibilityHint("Emails you a link to choose a new password.")
+                .transition(Motion.handoff(reduceMotion: reduceMotion))
+            }
+
             if isRegistering {
                 VStack(alignment: .leading, spacing: 10) {
                     SecureField("Confirm password", text: $confirm)
@@ -124,6 +148,15 @@ struct AuthView: View {
             }
 
             errorLine(for: .general)
+
+            if let notice {
+                Label(notice, systemImage: "checkmark.circle")
+                    .font(.ui(.footnote))
+                    .foregroundStyle(Color.ink)
+                    .padding(.horizontal, 6)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .transition(.opacity)
+            }
 
             Button(action: submit) {
                 ZStack {
@@ -164,6 +197,32 @@ struct AuthView: View {
         .card(radius: 30)
         .animation(Motion.swap, value: mode)
         .animation(Motion.swap, value: problem)
+        .animation(Motion.swap, value: notice)
+    }
+
+    /// Sends a reset link to the address in the email field.
+    private func sendReset() {
+        let cleanEmail = email.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !cleanEmail.isEmpty else {
+            notice = nil
+            problem = AuthProblem(.email, "Enter your email, then tap Forgot password.")
+            focus = .email
+            return
+        }
+        focus = nil
+        problem = nil
+        notice = nil
+        resetBusy = true
+        Task {
+            do {
+                try await auth.sendPasswordReset(to: cleanEmail)
+                // Firebase doesn't say whether the address has an account, so neither do we.
+                notice = "If an account uses \(cleanEmail), a reset link is on its way. Check your inbox."
+            } catch {
+                problem = AuthProblem(error: error)
+            }
+            resetBusy = false
+        }
     }
 
     private var rule: some View {

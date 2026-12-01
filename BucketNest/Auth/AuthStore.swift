@@ -2,6 +2,7 @@ import UIKit
 import Observation
 import FirebaseCore
 import FirebaseAuth
+import FirebaseFirestore
 import GoogleSignIn
 
 /// Keeps track of the signed-in user and wraps Firebase email/password and Google auth.
@@ -33,15 +34,28 @@ final class AuthStore {
         try await Auth.auth().createUser(withEmail: email, password: password)
     }
 
+    /// Emails a link for choosing a new password. Firebase answers the same way whether
+    /// or not an account uses the address, so the app can't be used to find out who has one.
+    func sendPasswordReset(to email: String) async throws {
+        try await Auth.auth().sendPasswordReset(withEmail: email)
+    }
+
     /// Shows Google's account chooser, then signs in to Firebase with that Google account.
     /// Returns false when the user closes the chooser without picking an account.
     @discardableResult
     func signInWithGoogle() async throws -> Bool {
+        guard let credential = try await googleCredential() else { return false }
+        try await Auth.auth().signIn(with: credential)
+        return true
+    }
+
+    /// A Firebase credential for a Google account picked in Google's chooser.
+    /// Nil when the user closes the chooser without picking one.
+    private func googleCredential() async throws -> AuthCredential? {
         #if DEBUG
         if FirebaseSetup.usesEmulators {
             // The emulator can't reach Google, but it accepts a made-up Google identity.
-            try await Auth.auth().signIn(with: DebugLaunch.emulatorGoogleCredential())
-            return true
+            return DebugLaunch.emulatorGoogleCredential()
         }
         #endif
         guard let clientID = FirebaseApp.app()?.options.clientID, Self.googleAvailable else {
@@ -52,19 +66,50 @@ final class AuthStore {
         do {
             let result = try await GIDSignIn.sharedInstance.signIn(withPresenting: presenter)
             guard let idToken = result.user.idToken?.tokenString else { throw GoogleProblem.noToken }
-            let credential = GoogleAuthProvider.credential(withIDToken: idToken,
-                                                           accessToken: result.user.accessToken.tokenString)
-            try await Auth.auth().signIn(with: credential)
-            return true
+            return GoogleAuthProvider.credential(withIDToken: idToken,
+                                                 accessToken: result.user.accessToken.tokenString)
         } catch let error as NSError
                     where error.domain == kGIDSignInErrorDomain && error.code == GIDSignInError.canceled.rawValue {
-            return false
+            return nil
         }
     }
 
     func signOut() {
         GIDSignIn.sharedInstance.signOut()
         try? Auth.auth().signOut()
+    }
+
+    // MARK: Deleting the account
+
+    /// True when the account has a password, so deleting it asks for that password.
+    /// Otherwise it was made with Google, and Google's chooser confirms it.
+    var usesPassword: Bool {
+        user?.providerData.contains { $0.providerID == EmailAuthProviderID } ?? false
+    }
+
+    /// Deletes the account and everything saved under it. In order, so a failure
+    /// never leaves a signed-in account with half its goals gone:
+    /// 1. signs in again (Firebase only deletes an account after a recent sign-in),
+    /// 2. deletes every goal with its photos,
+    /// 3. deletes the account, which signs out.
+    /// Returns false when a Google user closes the chooser, having deleted nothing.
+    func deleteAccount(password: String?) async throws -> Bool {
+        guard let user, let email = user.email else { throw DeleteProblem.notSignedIn }
+
+        let credential: AuthCredential
+        if let password {
+            credential = EmailAuthProvider.credential(withEmail: email, password: password)
+        } else {
+            guard let google = try await googleCredential() else { return false }
+            credential = google
+        }
+        try await user.reauthenticate(with: credential)
+
+        try await AccountData.deleteAll(uid: user.uid)
+
+        try await user.delete()
+        GIDSignIn.sharedInstance.signOut()
+        return true
     }
 
     /// True when this build can sign in with Google: the Firebase config has a Google
@@ -82,6 +127,35 @@ final class AuthStore {
 
 enum GoogleProblem: Error {
     case notSetUp, noWindow, noToken
+}
+
+enum DeleteProblem: Error {
+    case notSignedIn
+}
+
+/// Everything saved under one user in Firestore.
+enum AccountData {
+    /// Deletes every goal and, since Firestore keeps sub-collections when their
+    /// document goes, each goal's photos. Reads from the server, so offline it fails
+    /// before deleting anything instead of working from a stale list.
+    static func deleteAll(uid: String) async throws {
+        let goals = Firestore.firestore().collection("users").document(uid).collection("goals")
+        var doomed: [DocumentReference] = []
+        for goal in try await goals.getDocuments(source: .server).documents {
+            for name in ["photos", "photoFiles"] {
+                let photos = try await goal.reference.collection(name).getDocuments(source: .server)
+                doomed += photos.documents.map(\.reference)
+            }
+            doomed.append(goal.reference)
+        }
+        // A batch holds at most 500 writes. Photos come before their goal, so an
+        // interrupted run never strands photos under a goal that's already gone.
+        for start in stride(from: 0, to: doomed.count, by: 450) {
+            let batch = Firestore.firestore().batch()
+            doomed[start..<min(start + 450, doomed.count)].forEach { batch.deleteDocument($0) }
+            try await batch.commit()
+        }
+    }
 }
 
 extension UIApplication {
@@ -114,6 +188,10 @@ struct AuthProblem: Equatable {
             return
         }
         let nsError = error as NSError
+        if nsError.domain == FirestoreErrorDomain {
+            self.init(.general, "Couldn't delete your goals. Check your connection and try again.")
+            return
+        }
         if nsError.domain == kGIDSignInErrorDomain {
             self.init(.general, "Google sign-in didn't finish. Please try again.")
             return
@@ -143,6 +221,10 @@ struct AuthProblem: Equatable {
             self.init(.general, "This sign-in method is turned off in the Firebase console.")
         case .accountExistsWithDifferentCredential:
             self.init(.general, "This email already has a BucketNest account. Log in with your password.")
+        case .userMismatch:
+            self.init(.general, "That's a different Google account. Choose the one you signed in with.")
+        case .requiresRecentLogin:
+            self.init(.general, "For your safety, log out and back in, then try again.")
         default:
             self.init(.general, "Something went wrong. Please try again.")
         }
